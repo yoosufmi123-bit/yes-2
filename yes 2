@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char name[100];
+    double units, rate, total_amount;
+
+    printf("Enter customer name: ");
+    fgets(name, sizeof(name), stdin);
+    name[strcspn(name, "\n")] = '\0';
+
+    printf("Enter number of units: ");
+    scanf("%lf", &units);
+
+    printf("Enter rate per unit: ");
+    scanf("%lf", &rate);
+
+    total_amount = units * rate;
+
+    printf("\n----------- BILL -----------\n");
+    printf("Customer Name : %s\n", name);
+    printf("Units         : %.2f\n", units);
+    printf("Rate          : %.2f\n", rate);
+    printf("Total Amount  : %.2f\n", total_amount);
+
+    return 0;
+}
